@@ -333,7 +333,13 @@ if [ "$KREA2" = "true" ]; then
     fetch_bg "krea2_turbo_fp8_scaled.safetensors" "$MODELS/unet/krea2_turbo_fp8_scaled.safetensors" \
         "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors" 12 \
         "Comfy-Org/Krea-2" "diffusion_models/krea2_turbo_fp8_scaled.safetensors"
-
+if [ -n "${LORA_REPO:-}" ]; then
+        mkdir -p "$MODELS/loras"
+        fetch_bg "L0urta.safetensors" "$MODELS/loras/L0urta.safetensors" \
+            "https://huggingface.co/$LORA_REPO/resolve/main/L0urta.safetensors" 0 \
+            "$LORA_REPO" "L0urta.safetensors"
+        QUEUED=$((QUEUED+1))
+fi
     QUEUED=$((QUEUED+3))
 fi
 
