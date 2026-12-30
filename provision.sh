@@ -316,14 +316,14 @@ if [ "$ZIMAGE" = "true" ]; then
         "https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union/resolve/main/Z-Image-Turbo-Fun-Controlnet-Union.safetensors" 0 \
         "alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union" "Z-Image-Turbo-Fun-Controlnet-Union.safetensors"
 
-if [ -n "${LORA_REPO:-}" ]; then
-        mkdir -p "$MODELS/loras"
-        fetch_bg "L0urta.safetensors" "$MODELS/loras/L0urta.safetensors" \
-            "https://huggingface.co/$LORA_REPO/resolve/main/L0urta.safetensors" 0 \
-            "$LORA_REPO" "L0urta.safetensors"
-        QUEUED=$((QUEUED+1))
-fi
-    QUEUED=$((QUEUED+7))
+    if [ -n "${LORA_REPO:-}" ]; then
+            mkdir -p "$MODELS/loras"
+            fetch_bg "L0urta.safetensors" "$MODELS/loras/L0urta.safetensors" \
+                "https://huggingface.co/$LORA_REPO/resolve/main/L0urta.safetensors" 0 \
+                "$LORA_REPO" "L0urta.safetensors"
+            QUEUED=$((QUEUED+1))
+    fi
+        QUEUED=$((QUEUED+7))
 fi
 
 if [ "$KREA2" = "true" ]; then
